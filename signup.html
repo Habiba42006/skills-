@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f6f1eb, #e7d7c9);
+            min-height: 100vh;
+        }
+
+
+        :root {
+            --cream: #f4efe9;
+            --light-brown: #e9dfd5;
+            --brown: #b08968;
+            --dark-brown: #8d5c3b;
+            --text-dark: #5a3e2b;
+            --text-mid: #7a6a5a;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(90, 62, 43, 0.10);
+            --radius: 18px;
+        }
+
+
+        header {
+            background: var(--cream);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 17px;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .logo img {
+            width: 90px;
+        }
+
+        nav a {
+            color: #5a3e2b;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            color: var(--dark-brown);
+
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+
+            padding-top: 100px;
+            padding-bottom: 40px;
+        }
+
+        /* BOX */
+
+        .box {
+            width: 420px;
+
+            background: #fffaf5;
+
+            padding: 30px;
+
+            border-radius: 22px;
+
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .title {
+            text-align: center;
+            color: #6b4f3b;
+            margin-bottom: 25px;
+            font-size: 30px;
+        }
+
+        .group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+
+            font-size: 15px;
+            color: #7a6251;
+            font-weight: 500;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px;
+
+            border: 1px solid #e2cfc1;
+            border-radius: 12px;
+
+            outline: none;
+
+            font-size: 16px;
+
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #c9a98c;
+            box-shadow: 0 0 5px rgba(201, 169, 140, 0.5);
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .row select {
+            width: 35%;
+        }
+
+        .row input {
+            width: 65%;
+        }
+
+        /* BUTTON */
+
+        .btn {
+            width: 100%;
+
+            padding: 14px;
+
+            background: #c9a98c;
+            color: white;
+
+            border: none;
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            font-size: 20px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #b08a6f;
+            transform: scale(1.02);
+        }
+
+        /* ERROR */
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            margin-top: 22px;
+            color: #7a6251;
+            font-size: 16px;
+        }
+
+        .footer a {
+            color: #6b4f3b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 500px) {
+
+            .box {
+                width: 90%;
+                padding: 22px;
+            }
+
+            nav a {
+                margin-left: 15px;
+                font-size: 15px;
+            }
+
+            .title {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <img src="skill e.png" alt="Logo">
+        </div>
+
+        <nav>
+            <a href="index.php">Home</a>
+
+        </nav>
+
+    </header>
+
+    <div class="container">
+
+        <form action="signup.php" method="POST">
+
+            <div class="box">
+
+                <h2 class="title">Create Account</h2>
+
+                <div class="group">
+
+                    <label>Full Name</label>
+
+                    <input type="text" id="name" name="full_name" placeholder="Enter your full name" required>
+
+                </div>
+
+                <div class="group">
+
+                    <label>Email</label>
+
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                    <div class="error" id="emailError">
+                        Email already exists
+                    </div>
+
+                </div>
+
+                <div class="group">
+
+                    <label>Phone</label>
+
+                    <div class="row">
+
+                        <select id="country" name="country">
+
+                            <option value="+20">Egypt +20</option>
+                            <option value="+1">USA +1</option>
+                            <option value="+44">UK +44</option>
+                            <option value="+91">India +91</option>
+
+                        </select>
+
+                        <input type="text" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+                    </div>
+
+                </div>
+
+                <div class="group">
+
+                    <label>Gender</label>
+
+                    <select id="gender" name="gender">
+
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+
+                    </select>
+
+                </div>
+
+                <div class="group">
+
+                    <label>Password</label>
+
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+                </div>
+
+                <div class="group">
+
+                    <label>Confirm Password</label>
+
+                    <input type="password" id="confirm" name="confirm" placeholder="Confirm your password" required>
+
+                </div>
+
+                <button type="submit" class="btn">
+                    Sign Up
+                </button>
+
+                <div class="footer">
+
+                    <p>
+                        Already have an account?
+                        <a href="login.html">Login</a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <script>
+
+        function validateForm() {
+
+            const pass = document.getElementById("password").value;
+            const confirm = document.getElementById("confirm").value;
+
+            if (pass !== confirm) {
+                alert("Passwords do not match!");
+                return false;
+            }
+
+            if (pass.length < 8) {
+                alert("Password must be at least 8 characters");
+                return false;
+            }
+
+            return true;
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,21 @@
+<?php
+
+$conn = new mysqli("localhost", "root", "", "skill_platform");
+
+if ($conn->connect_error) {
+    die("db error");
+}
+
+$review = $_POST['review'];
+
+$stmt = $conn->prepare("INSERT INTO reviews (review_text) VALUES (?)");
+$stmt->bind_param("s", $review);
+
+if ($stmt->execute()) {
+    header("Location: reviews.html");
+    exit();
+} else {
+    echo "error";
+}
+
+?>

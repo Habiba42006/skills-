@@ -1,0 +1,122 @@
+
+:root {
+    --cream: #f4efe9;
+    --light-brown: #e9dfd5;
+    --brown: #b08968;
+    --dark-brown: #8d5c3b;
+    --text-dark: #5a3e2b;
+    --text-mid: #7a6a5a;
+    --white: #ffffff;
+    --shadow: 0 8px 30px rgba(90, 62, 43, 0.10);
+    --radius: 18px;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--cream);
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+.sidebar {
+    width: 30%;
+    background: var(--light-brown);
+    padding: 20px;
+}
+
+.sidebar h3 {
+    color: var(--dark-brown);
+}
+
+.user {
+    background: var(--white);
+    padding: 12px;
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.user:hover {
+    background: var(--brown);
+    color: var(--white);
+}
+
+.chat-area {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    padding: 15px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    color: var(--dark-brown);
+}
+
+.messages {
+    flex: 1;
+    padding: 20px;
+}
+
+.message {
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: var(--radius);
+    max-width: 60%;
+}
+
+.sent {
+    background: var(--brown);
+    color: var(--white);
+    margin-left: auto;
+}
+
+.received {
+    background: var(--light-brown);
+    color: var(--text-dark);
+}
+
+.input-area {
+    display: flex;
+    padding: 15px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.input-area input {
+    flex: 1;
+    padding: 10px;
+    border-radius: var(--radius);
+    border: 1px solid var(--light-brown);
+}
+
+.input-area button {
+    margin-left: 10px;
+    padding: 10px 15px;
+    background: var(--brown);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius);
+}
+.main {
+    padding: 40px;
+    background: #e9dfd5;
+    margin: 20px;
+    border-radius: 20px;
+}
+.btn1 {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #b08968;
+    background: transparent;
+    cursor: pointer;
+}
+.btn2 {
+    background: #b08968;
+    color: white;
+    border: none;
+}

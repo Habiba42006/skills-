@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Exchange - Reviews</title>
+
+    <style>
+        :root {
+            --cream: #f4efe9;
+            --light-brown: #e9dfd5;
+            --brown: #b08968;
+            --dark-brown: #8d5c3b;
+            --text-dark: #5a3e2b;
+            --text-mid: #7a6a5a;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(90, 62, 43, 0.10);
+            --radius: 18px;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--cream);
+            color: var(--text-dark);
+        }
+
+        header {
+            background: var(--cream);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            color: #5a3e2b;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            color: var(--dark-brown);
+        }
+
+        .logo img {
+            width: 90px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+        }
+
+        .review-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 3px solid var(--brown);
+        }
+
+        .user-info h3 {
+            margin: 0;
+            color: var(--dark-brown);
+        }
+
+        .stars {
+            color: gold;
+        }
+
+        .review-text {
+            margin-top: 10px;
+            color: var(--text-mid);
+        }
+
+        /* FORM */
+        .add-review {
+            background: var(--white);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-top: 30px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            border-radius: 12px;
+            border: 1px solid var(--light-brown);
+            padding: 10px;
+            resize: none;
+            outline: none;
+        }
+
+        button {
+            margin-top: 10px;
+            background: var(--brown);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: var(--dark-brown);
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-mid);
+            font-size: 14px;
+            border-top: 1px solid rgba(176, 137, 104, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="skill e.png" alt="Logo">
+        </div>
+        <nav>
+            <a href="index.php">Home</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div id="reviewsList">
+
+            <div class="review-card">
+                <div class="user">
+                    <img src="https://i.pravatar.cc/100?img=12">
+                    <div class="user-info">
+                        <h3>Ahmed Ali</h3>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <p class="review-text">Amazing platform! I learned graphic design in exchange for programming.</p>
+            </div>
+
+            <div class="review-card">
+                <div class="user">
+                    <img src="https://i.pravatar.cc/100?img=5">
+                    <div class="user-info">
+                        <h3>Sara Mohamed</h3>
+                        <div class="stars">★★★★☆</div>
+                    </div>
+                </div>
+                <p class="review-text">Great idea and useful community.</p>
+            </div>
+
+        </div>
+
+
+        <div class="add-review">
+            <h2>Leave a Review</h2>
+
+            <textarea id="reviewText" placeholder="Write your experience..."></textarea>
+
+            <button onclick="addReview()">Submit</button>
+        </div>
+
+    </div>
+
+    <footer>
+        © 2026 Skill Exchange Platform
+    </footer>
+
+    <script>
+        function addReview() {
+
+            const text = document.getElementById("reviewText").value.trim();
+
+            if (text === "") {
+                alert("Please write a review first");
+                return;
+            }
+
+            const container = document.getElementById("reviewsList");
+
+            const newCard = document.createElement("div");
+            newCard.className = "review-card";
+
+            newCard.innerHTML = `
+        <div class="user">
+            <img src="https://i.pravatar.cc/100">
+            <div class="user-info">
+                <h3>You</h3>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+        <p class="review-text">${text}</p>
+    `;
+
+            container.appendChild(newCard);
+
+            document.getElementById("reviewText").value = "";
+
+            alert("Review added successfully!");
+
+        }
+    </script>
+
+</body>
+
+</html>

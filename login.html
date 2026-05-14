@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Skill Exchange</title>
+
+    <style>
+        :root {
+            --cream: #f4efe9;
+            --light-brown: #e9dfd5;
+            --brown: #c9a98c;
+            --dark-brown: #8d5c3b;
+            --text-dark: #5a3e2b;
+            --text-mid: #7a6a5a;
+            --white: #ffffff;
+            --shadow: 0 8px 30px rgba(90, 62, 43, 0.10);
+            --radius: 18px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f6f1eb, #e7d7c9);
+            min-height: 100vh;
+        }
+
+
+        header {
+            background: var(--cream);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 17px;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .logo img {
+            width: 90px;
+        }
+
+        nav a {
+            color: #5a3e2b;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        nav a:hover {
+            color: var(--dark-brown);
+
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+
+            padding-top: 100px;
+        }
+
+        .login-container {
+            background: var(--white);
+
+            padding: 40px;
+
+            border-radius: 22px;
+
+            box-shadow: var(--shadow);
+
+            width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--dark-brown);
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 7px;
+
+            color: var(--text-mid);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+
+            padding: 14px;
+
+            border-radius: 12px;
+
+            border: 1px solid var(--light-brown);
+
+            outline: none;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--brown);
+            box-shadow: 0 0 5px rgba(201, 169, 140, 0.5);
+        }
+
+        .login-btn {
+            width: 100%;
+
+            padding: 14px;
+
+            background: var(--brown);
+
+            color: var(--white);
+
+            border: none;
+
+            border-radius: 12px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: var(--dark-brown);
+            transform: scale(1.02);
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-mid);
+            font-size: 14px;
+            border-top: 1px solid rgba(176, 137, 104, 0.2);
+        }
+
+        .footer a {
+            color: var(--brown);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 500px) {
+
+            .login-container {
+                width: 90%;
+                padding: 25px;
+            }
+
+            nav a {
+                margin-left: 15px;
+                font-size: 15px;
+            }
+
+            h2 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">
+            <img src="skill e.png" alt="Skill Exchange Logo">
+        </div>
+
+        <nav>
+            <a href="index.php">Home</a>
+        </nav>
+
+    </header>
+
+    <div class="container">
+
+        <div class="login-container">
+
+            <h2>Login</h2>
+
+            <form id="loginForm" method="POST" action="login.php">
+
+                <div class="input-group">
+
+                    <label>Email</label>
+
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                </div>
+
+                <div class="input-group">
+
+                    <label>Password</label>
+
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+
+                </div>
+
+                <button class="login-btn" type="submit">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="footer">
+
+                <p>
+                    Don't have an account?
+                    <a href="signup.html">Sign Up</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+    <footer class="footer">
+        <p>© 2026 Skill Exchange Platform</p>
+    </footer>
+
+    <!-- <script>
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+
+    e.preventDefault();
+
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    if (email === "" || password === "") {
+
+        alert("Please fill in all fields");
+        return;
+
+    }
+
+    fetch("login.php", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+
+        body: "email=" + email + "&password=" + password
+
+    })
+
+    .then(response => response.text())
+
+    .then(data => {
+
+        if (data == "success") {
+
+            alert("Login successful!");
+
+            window.location.href = "main.html";
+
+        } 
+        
+        else {
+
+            alert(data);
+
+        }
+
+    })
+
+    .catch(error => {
+
+        alert("Error occurred");
+
+    });
+
+});
+
+    </script> -->
+
+</body>
+
+</html>
